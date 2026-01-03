@@ -1,0 +1,77 @@
+.container {
+  padding: 24px;
+}
+
+.twoCol {
+  display: flex;
+  gap: 24px;
+}
+
+.leftPanel {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.rightPanel {
+  flex: 1;
+  min-width: 0;
+}
+
+.createRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.listItem {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 12px;
+  transition: background 0.2s;
+}
+
+.listItem :global(.ant-list-item-meta-title) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listItem :global(.ant-list-item-meta-content) {
+  overflow: hidden;
+}
+
+.listItem:hover {
+  background: #f5f5f5;
+}
+
+.listItem.active {
+  background: #e6f4ff;
+}
+
+.description {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.editorCard {
+  min-height: 520px;
+}
+
+.placeholder {
+  text-align: center;
+  color: #64748b;
+  padding: 100px 0;
+}
+
+.label {
+  color: #64748b;
+}
+
+[data-theme="dark"] .listItem:hover {
+  background: #333;
+}
+
+[data-theme="dark"] .listItem.active {
+  background: #1a365d;
+}
+

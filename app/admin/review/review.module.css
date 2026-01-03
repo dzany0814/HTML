@@ -1,0 +1,19 @@
+.container {
+  width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.titleText {
+  font-weight: 500;
+}
+
+.empty {
+  padding: 60px 0;
+}
+

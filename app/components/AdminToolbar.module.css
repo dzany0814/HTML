@@ -1,0 +1,80 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  border: 1px dashed #ff9800;
+  border-radius: 8px;
+}
+
+.toolbar.fixed {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.toolbar.inline {
+  margin: 12px 0;
+}
+
+.toolbar.card {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  background: rgba(255, 243, 224, 0.95);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: #ff9800;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.createBtn {
+  background: #4caf50 !important;
+  border-color: #4caf50 !important;
+}
+
+.createBtn:hover {
+  background: #43a047 !important;
+  border-color: #43a047 !important;
+}
+
+.editBtn {
+  background: #2196f3 !important;
+  border-color: #2196f3 !important;
+  color: #fff !important;
+}
+
+.editBtn:hover {
+  background: #1976d2 !important;
+  border-color: #1976d2 !important;
+}
+
+.deleteBtn {
+  background: transparent !important;
+}
+
+/* 暗色主题 */
+[data-theme="dark"] .toolbar {
+  background: linear-gradient(135deg, #3e2723, #4e342e);
+  border-color: #ff9800;
+}
+
+[data-theme="dark"] .toolbar.card {
+  background: rgba(62, 39, 35, 0.95);
+}
+
+

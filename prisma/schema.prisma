@@ -1,0 +1,176 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Team {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  users    User[]
+  contents Content[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  status       String   @default("active") // active/disabled
+  teamId       String?
+  team         Team?    @relation(fields: [teamId], references: [id])
+  roles        UserRole[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  createdContents   Content[]        @relation("CreatedBy")
+  updatedContents   Content[]        @relation("UpdatedBy")
+  publishedContents Content[]        @relation("PublishedBy")
+  versions          ContentVersion[]
+  reviewTasks       ReviewTask[]
+  auditLogs         AuditLog[]
+  newsTemplates     NewsTemplate[]
+  mediaAssets       MediaAsset[]
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  key         String           @unique // admin/editor/reviewer/viewer
+  name        String
+  users       UserRole[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id    String           @id @default(cuid())
+  key   String           @unique // content:edit ...
+  name  String
+  roles RolePermission[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id])
+  role   Role @relation(fields: [roleId], references: [id])
+
+  @@id([userId, roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId])
+}
+
+model Content {
+  id          String   @id @default(cuid())
+  type        String   // news/tool/page
+  channel     String   // policy/logistics/ads/...
+  slug        String   @unique
+  title       String
+  summary     String?
+  status      String   @default("draft") // draft/in_review/ready/published/rejected/archived
+  ownerTeamId String?
+  ownerTeam   Team?    @relation(fields: [ownerTeamId], references: [id])
+
+  draftVersionId     String?  @unique
+  draftVersion       ContentVersion? @relation("DraftVersion", fields: [draftVersionId], references: [id])
+  
+  publishedVersionId String?  @unique
+  publishedVersion   ContentVersion? @relation("PublishedVersion", fields: [publishedVersionId], references: [id])
+
+  versions    ContentVersion[] @relation("ContentVersions")
+  reviewTasks ReviewTask[]
+
+  createdById   String
+  updatedById   String
+  publishedById String?
+  createdBy     User  @relation("CreatedBy", fields: [createdById], references: [id])
+  updatedBy     User  @relation("UpdatedBy", fields: [updatedById], references: [id])
+  publishedBy   User? @relation("PublishedBy", fields: [publishedById], references: [id])
+
+  deletedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  publishedAt DateTime?
+}
+
+model ContentVersion {
+  id            String   @id @default(cuid())
+  contentId     String
+  content       Content  @relation("ContentVersions", fields: [contentId], references: [id])
+  versionNumber Int
+  data          String   // JSON string
+  note          String?
+  createdById   String
+  createdBy     User     @relation(fields: [createdById], references: [id])
+  createdAt     DateTime @default(now())
+
+  draftOf     Content?     @relation("DraftVersion")
+  publishedOf Content?     @relation("PublishedVersion")
+  reviewTasks ReviewTask[]
+
+  @@unique([contentId, versionNumber])
+}
+
+model ReviewTask {
+  id            String          @id @default(cuid())
+  contentId     String
+  content       Content         @relation(fields: [contentId], references: [id])
+  fromVersionId String
+  fromVersion   ContentVersion  @relation(fields: [fromVersionId], references: [id])
+  status        String          @default("pending") // pending/approved/rejected
+  reviewerId    String?
+  reviewer      User?           @relation(fields: [reviewerId], references: [id])
+  note          String?
+  reviewedAt    DateTime?
+  createdAt     DateTime        @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  actor      User     @relation(fields: [actorId], references: [id])
+  action     String
+  targetType String
+  targetId   String
+  meta       String?  // JSON string
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+}
+
+model NewsTemplate {
+  id            String   @id @default(cuid())
+  key           String   @unique // "news-standard" / "policy-update"
+  name          String
+  description   String?
+  allowedBlocks String   // JSON array string: ["richText","image","callout"]
+  metaSchema    String   // JSON: 自定义字段定义
+  defaultDoc    String   // JSON: 默认 NewsDoc
+  createdById   String
+  createdBy     User     @relation(fields: [createdById], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model MediaAsset {
+  id          String   @id @default(cuid())
+  url         String
+  mime        String
+  size        Int
+  width       Int?
+  height      Int?
+  alt         String?
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+}
+

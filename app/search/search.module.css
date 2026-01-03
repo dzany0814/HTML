@@ -1,0 +1,615 @@
+/* 知乎搜索页样式 - 1:1 对齐 */
+
+/* ==================== LoadingBar ==================== */
+:global(.LoadingBar) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--loading-bar-color);
+  z-index: 10001;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(.LoadingBar.is-loading) {
+  opacity: 1;
+  animation: loadingBarAnimation 0.8s ease-in-out infinite;
+}
+
+@keyframes loadingBarAnimation {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==================== AppHeader ==================== */
+:global(.AppHeader),
+:global(.css-iilrph) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-header);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  height: 100%;
+  gap: 16px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand-color);
+  font-weight: 600;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  width: 30px;
+  height: 30px;
+  background: var(--brand-color);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Header Nav */
+.headerNav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: 24px;
+  flex: 1;
+}
+
+:global(.css-1xvhq7k),
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 62px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  transition: color 0.2s, font-weight 0.2s;
+  white-space: nowrap;
+}
+
+:global(.css-1xvhq7k):hover,
+.navLink:hover {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+:global(.css-c400lu),
+.navLinkText {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* New Badge */
+:global(.css-xd86it),
+.newBadge {
+  margin-left: 4px;
+  padding: 1px 4px;
+  font-size: 10px;
+  color: #fff;
+  background: linear-gradient(90deg, #ff6b35, #f7931e);
+  border-radius: 2px;
+  font-weight: 500;
+  transform: scale(0.9);
+}
+
+.navDivider {
+  width: 1px;
+  height: 14px;
+  background: var(--border-color);
+  margin: 0 8px;
+}
+
+/* Header Right */
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ==================== SearchBar ==================== */
+:global(.SearchBar),
+.searchBarWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:global(.SearchBar-tool),
+.searchBarForm {
+  display: flex;
+  align-items: center;
+}
+
+:global(.SearchBar-input),
+.searchInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
+  height: 36px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 9999px;
+  padding: 0 6px 0 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+:global(.SearchBar-input):focus-within,
+.searchInputWrapper:focus-within {
+  border-color: var(--brand-color);
+  box-shadow: 0 0 0 2px rgba(23, 114, 246, 0.1);
+}
+
+:global(.Input),
+.searchInput {
+  flex: 1;
+  height: 100%;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.searchInput::placeholder {
+  color: var(--text-placeholder);
+}
+
+:global(.Button.SearchBar-searchButton),
+:global(.SearchBar-searchButton),
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--brand-color);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.searchButton:hover {
+  background: var(--brand-hover);
+}
+
+.searchIcon {
+  width: 16px;
+  height: 16px;
+}
+
+/* 直答按钮 */
+.zhidaButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  height: 32px;
+  background: var(--zhida-gradient);
+  border-radius: 9999px;
+  color: var(--zhida-text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: filter 0.2s;
+  border: 1px solid rgba(90, 77, 248, 0.2);
+  white-space: nowrap;
+}
+
+.zhidaButton:hover {
+  filter: brightness(0.95);
+}
+
+.zhidaIcon {
+  width: 16px;
+  height: 16px;
+}
+
+/* 切换模式按钮 */
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  transition: background 0.2s, color 0.2s;
+}
+
+.themeToggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 登录按钮 */
+:global(.Button--primary.Button--blue),
+.loginButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  height: 32px;
+  background: var(--brand-color);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.loginButton:hover {
+  background: var(--brand-hover);
+}
+
+/* ==================== Header Spacer ==================== */
+.headerSpacer {
+  height: 62px;
+  flex-shrink: 0;
+}
+
+/* ==================== SearchTabs ==================== */
+:global(.SearchTabs) {
+  position: sticky;
+  top: 62px;
+  background: var(--bg-primary);
+  z-index: 999;
+  box-shadow: var(--shadow-tabs);
+}
+
+:global(.SearchTabs-inner) {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+:global(.SearchTabs-actions) {
+  display: flex;
+  align-items: center;
+}
+
+:global(.Tabs) {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:global(.Tabs-item) {
+  position: relative;
+}
+
+:global(.Tabs-link) {
+  display: flex;
+  align-items: center;
+  padding: 16px 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+:global(.Tabs-link):hover {
+  color: var(--text-primary);
+}
+
+:global(.Tabs-link.is-active) {
+  color: var(--brand-color);
+  font-weight: 600;
+  border-bottom-color: var(--brand-color);
+}
+
+/* ==================== Main Layout ==================== */
+:global(.App-main) {
+  min-height: calc(100vh - 62px);
+  background: var(--bg-secondary);
+}
+
+:global(.Search-container) {
+  display: flex;
+  gap: 20px;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 24px;
+  box-sizing: border-box;
+}
+
+:global(.SearchMain),
+:global(#SearchMain) {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==================== List ==================== */
+:global(.ListShortcut) {
+  background: var(--bg-primary);
+  border-radius: 4px;
+}
+
+:global(.List) {
+  padding: 0;
+}
+
+.listHeader {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* ==================== Result Item ==================== */
+.resultItem {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.2s;
+}
+
+.resultItem:hover {
+  background: var(--bg-hover);
+}
+
+.resultItem:last-child {
+  border-bottom: none;
+}
+
+.resultTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: color 0.2s;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.resultTitle:hover {
+  color: var(--link-hover);
+}
+
+.resultMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.resultAuthor {
+  color: var(--link-color);
+  cursor: pointer;
+}
+
+.resultAuthor:hover {
+  color: var(--link-hover);
+}
+
+.resultSource {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.resultSource::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  background: var(--text-tertiary);
+  border-radius: 50%;
+}
+
+.resultTags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.resultTag {
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--tag-color);
+  background: var(--tag-bg);
+  border-radius: 4px;
+}
+
+.resultExcerpt {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.resultStats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==================== Skeleton ==================== */
+.skeletonWrapper {
+  padding: 20px;
+}
+
+.skeletonItem {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.skeletonItem:last-child {
+  border-bottom: none;
+}
+
+/* ==================== Load More ==================== */
+.loadMore {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.loadMoreSentinel {
+  height: 1px;
+}
+
+.noMore {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+/* ==================== Sidebar ==================== */
+:global(.css-knqde),
+:global(.css-1ibqjix),
+.sidebar {
+  width: 296px;
+  min-width: 296px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 130px;
+  height: fit-content;
+}
+
+.sidebarCard {
+  background: var(--bg-primary);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.sidebarTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.sidebarIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-tertiary);
+}
+
+.sidebarLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sidebarLink {
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.sidebarLink:hover {
+  color: var(--link-hover);
+}
+
+:global(.css-1kxql2v),
+.moreButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.moreButton:hover {
+  color: var(--text-secondary);
+}
+
+.legalInfo {
+  padding: 16px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ==================== Footer Info ==================== */
+:global(footer[role="contentinfo"]) {
+  background: transparent;
+}
+
+.footerDivider {
+  height: 1px;
+  background: var(--divider-color);
+  margin: 12px 0;
+}
+
+/* ==================== Responsive (min-width) ==================== */
+@media (max-width: 1175px) {
+  body {
+    overflow-x: auto;
+  }
+}
+

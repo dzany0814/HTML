@@ -1,0 +1,61 @@
+.container {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+}
+
+.toolbar {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.editorContent {
+  min-height: 180px;
+}
+
+.editorContent :global(.tiptap) {
+  outline: none;
+  min-height: 160px;
+  line-height: 1.7;
+}
+
+.editorContent :global(.tiptap h2) {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin: 0.8em 0 0.4em;
+}
+
+.editorContent :global(.tiptap h3) {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 0.8em 0 0.4em;
+}
+
+.editorContent :global(.tiptap p) {
+  margin: 0.5em 0;
+}
+
+.editorContent :global(.tiptap ul),
+.editorContent :global(.tiptap ol) {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+.editorContent :global(.tiptap blockquote) {
+  border-left: 3px solid #1677ff;
+  padding-left: 12px;
+  color: #666;
+  margin: 0.5em 0;
+}
+
+[data-theme="dark"] .container {
+  background: #1f1f1f;
+  border-color: #333;
+}
+
+[data-theme="dark"] .toolbar {
+  border-color: #333;
+}
+

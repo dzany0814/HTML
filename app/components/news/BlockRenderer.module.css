@@ -1,0 +1,147 @@
+.richText {
+  line-height: 1.8;
+}
+
+.richText h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin: 1em 0 0.5em;
+  color: var(--text, #111827);
+}
+
+.richText h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 0.8em 0 0.4em;
+  color: var(--text, #111827);
+}
+
+.richText p {
+  margin: 0.5em 0;
+}
+
+.richText ul, .richText ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+.richText strong {
+  font-weight: 700;
+  color: var(--primary, #1677ff);
+}
+
+/* Callout */
+.callout {
+  border-radius: var(--radius, 12px);
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  margin: 12px 0;
+}
+
+.calloutTitle {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.calloutInfo { border-left: 4px solid var(--primary, #1677ff); }
+.calloutSuccess { border-left: 4px solid var(--accent, #52c41a); }
+.calloutWarning { border-left: 4px solid #faad14; }
+.calloutDanger { border-left: 4px solid #ff4d4f; }
+
+/* Figure/Image */
+.figure {
+  margin: 16px 0;
+}
+
+.imagePlaceholder {
+  padding: 24px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  color: #64748b;
+  text-align: center;
+}
+
+.figcaption {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Quote */
+.quote {
+  border-left: 4px solid var(--primary, #1677ff);
+  padding-left: 16px;
+  margin: 16px 0;
+  color: #334155;
+}
+
+.quoteText {
+  font-size: 18px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.quoteBy {
+  margin-top: 8px;
+  color: #64748b;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 24px 0;
+}
+
+.divider.dashed {
+  border-top-style: dashed;
+}
+
+/* CTA */
+.cta {
+  border-radius: var(--radius, 12px);
+  padding: 20px;
+  border: 1px solid rgba(22,119,255,0.25);
+  background: rgba(22,119,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.ctaText {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.ctaBtn {
+  background: var(--primary, #1677ff);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.ctaBtn:hover {
+  opacity: 0.9;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.galleryImg {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+

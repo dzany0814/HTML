@@ -1,0 +1,147 @@
+.loadingContainer,
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+}
+
+.editorLayout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f0f2f5;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-left: 12px;
+}
+
+.threeCol {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.leftPanel {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 16px;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+}
+
+.centerPanel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.previewWrapper {
+  min-height: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.rightPanel {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 16px;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid #e5e7eb;
+}
+
+.blockPalette {
+  display: flex;
+  flex-direction: column;
+}
+
+.blockList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.blockItem {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.blockItem:hover {
+  background: #e5e7eb;
+}
+
+.blockItem.active {
+  background: #e6f4ff;
+  border: 1px solid #1677ff;
+}
+
+.propForm {
+  padding: 8px 0;
+}
+
+.noSelection {
+  color: #94a3b8;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.blockEditor {
+  padding: 8px 0;
+}
+
+/* Dark mode */
+[data-theme="dark"] .editorLayout {
+  background: #1a1a2e;
+}
+
+[data-theme="dark"] .topBar {
+  background: #16213e;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .title {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .leftPanel,
+[data-theme="dark"] .rightPanel {
+  background: #16213e;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .blockItem {
+  background: #1e3a5f;
+}
+
+[data-theme="dark"] .blockItem:hover {
+  background: #2d4a6f;
+}
+
+[data-theme="dark"] .blockItem.active {
+  background: #1a365d;
+  border-color: #3b82f6;
+}
+

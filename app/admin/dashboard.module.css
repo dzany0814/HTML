@@ -1,0 +1,140 @@
+.dashboard {
+  max-width: 1200px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #1a1a1a;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 24px;
+}
+
+.statsRow {
+  margin-bottom: 24px;
+}
+
+.statCard {
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.iconBlue {
+  color: #1890ff;
+  font-size: 24px;
+}
+
+.iconOrange {
+  color: #ff9900;
+  font-size: 24px;
+}
+
+.iconGreen {
+  color: #52c41a;
+  font-size: 24px;
+}
+
+.iconPurple {
+  color: #722ed1;
+  font-size: 24px;
+}
+
+.infoCard {
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.infoCard h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: #1a1a1a;
+}
+
+.infoList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.infoList li {
+  padding: 8px 0;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.infoList li:last-child {
+  border-bottom: none;
+}
+
+.workflow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.workflowStep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.stepNumber {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #ff9900 0%, #ffb347 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.stepContent strong {
+  display: block;
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.stepContent p {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.workflowArrow {
+  font-size: 20px;
+  color: #ccc;
+}
+
+@media (max-width: 768px) {
+  .workflow {
+    flex-direction: column;
+  }
+  
+  .workflowArrow {
+    transform: rotate(90deg);
+  }
+}
+

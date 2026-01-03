@@ -1,0 +1,36 @@
+.container {
+  width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+}
+
+.idText {
+  font-family: monospace;
+  font-size: 12px;
+  color: #666;
+}
+
+.metaText {
+  color: #1890ff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.metaPre {
+  font-size: 11px;
+  margin: 0;
+  white-space: pre-wrap;
+  max-width: 300px;
+}
+
